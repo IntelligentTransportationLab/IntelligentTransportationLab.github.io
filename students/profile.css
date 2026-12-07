@@ -1,0 +1,102 @@
+/* ==========================================================================
+   研究生个人主页
+   ========================================================================== */
+
+body { display: flex; flex-direction: column; min-height: 100vh; }
+
+.profile-main { flex: 1; }
+.profile-frame, .profile-shell { width: min(100%, 1150px); margin-inline: auto; padding-inline: var(--site-padding); }
+
+/* 首屏：返回链接、头像、姓名、年级与导师 */
+.profile-hero { overflow: hidden; border-bottom: 1px solid var(--site-ink-line); }
+.profile-hero .profile-shell { padding-block: calc(var(--site-header-height) + clamp(2rem, 5vw, 3.5rem)) clamp(2.5rem, 5vw, 4rem); }
+.profile-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: .5rem;
+  color: var(--site-ink-muted);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+.profile-back::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: .5rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8H3M7 4L3 8l4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8H3M7 4L3 8l4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.profile-back:hover { color: var(--site-ink-text); }
+.profile-head { display: flex; align-items: center; gap: clamp(1.5rem, 4.5vw, 4rem); }
+.profile-head > * { animation: rise .8s var(--site-ease-out) both; }
+.profile-head > :nth-child(2) { animation-delay: .12s; }
+.profile-portrait {
+  display: block;
+  width: clamp(7.5rem, 17vw, 11.5rem);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  flex: none;
+  object-fit: cover;
+  object-position: center 16%;
+  border-radius: var(--site-radius-md);
+  background: var(--site-ink-raised);
+}
+.profile-hero h1, .profile-index h1 {
+  margin: 0;
+  font-size: var(--site-text-h1);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.profile-summary { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--site-ink-muted); }
+.profile-summary:first-of-type { margin-top: .75rem; }
+.profile-summary + .profile-summary { margin-top: .3rem; }
+.profile-summary a { color: var(--site-accent-dark); font-weight: 500; text-underline-offset: .24em; }
+.profile-email { font-size: .875rem; }
+
+/* 正文：各栏目左栏标题、右栏内容 */
+.profile-content { padding-block: 0 clamp(4rem, 8vw, 6rem); }
+.profile-section {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 1fr) minmax(0, 3fr);
+  gap: .5rem 1.5rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--site-line);
+}
+.profile-content .profile-section:first-child { padding-top: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 0; }
+.profile-section h2 { margin: .15rem 0 0; font-size: 1rem; font-weight: 600; color: var(--site-muted); }
+.profile-section p { margin: 0; }
+.profile-section ul { margin: 0; padding-inline-start: 1.2rem; }
+.profile-section li + li { margin-top: .8rem; }
+.profile-section small { display: block; margin-top: .1rem; color: var(--site-muted); font-size: .875rem; line-height: 1.6; }
+.profile-section a, .profile-index a { color: var(--site-accent); overflow-wrap: anywhere; text-underline-offset: .2em; }
+
+/* 研究生名录索引 */
+.profile-main:has(.profile-index) { padding-block: calc(var(--site-header-height) + clamp(1.5rem, 4vw, 3rem)) clamp(3rem, 7vw, 5rem); }
+.profile-index h1 { margin-bottom: 1.5rem; }
+.profile-index ul { max-width: 30rem; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--site-line); }
+.profile-index li { border-bottom: 1px solid var(--site-line); }
+.profile-index li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+.profile-index li a::after { content: "→"; transition: translate .2s var(--site-ease); }
+.profile-index li a:hover { color: var(--site-accent-hover); }
+.profile-index li a:hover::after { translate: 3px 0; }
+
+@media (max-width: 520px) {
+  .profile-head { align-items: start; gap: 1.1rem; }
+  .profile-portrait { width: clamp(5.8rem, 30vw, 7.5rem); }
+  .profile-hero h1 { font-size: clamp(1.9rem, 9.5vw, 2.75rem); }
+  .profile-section { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+}

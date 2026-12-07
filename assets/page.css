@@ -1,0 +1,371 @@
+/* ==========================================================================
+   内页通用版式，以及研究方向 / 关于我们 / 论文 / 项目四个页面各自的组件
+   页面主视觉（.sub-hero）与章节标题在四页间共用
+   ========================================================================== */
+
+.page-shell { max-width: var(--site-width); margin-inline: auto; padding-inline: var(--site-padding); }
+
+/* 页面主视觉 --------------------------------------------------------------- */
+.sub-hero {
+  overflow: hidden;
+  padding-block: calc(var(--site-header-height) + clamp(3rem, 7vw, 5.5rem)) clamp(2.75rem, 5vw, 4.5rem);
+}
+.sub-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--site-accent-dark);
+}
+.sub-hero-meta::before { content: ""; width: 28px; height: 1px; flex: none; background: currentColor; }
+.sub-hero h1 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: var(--site-text-h1);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.sub-hero h1 .line-mask { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.sub-hero h1 .line { display: block; animation: rise-line .9s var(--site-ease-out) .1s both; }
+.sub-hero-lede {
+  max-width: 36em;
+  margin: 1.5rem 0 0;
+  font-size: var(--site-text-lede);
+  line-height: 1.7;
+  color: var(--site-ink-muted);
+}
+/* 主视觉里的本页目录做成描边胶囊 */
+.page-links { display: flex; flex-wrap: wrap; gap: .6rem .75rem; margin: 1.75rem 0 0; }
+.sub-hero .page-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .4rem 1rem;
+  border: 1px solid rgb(var(--site-surface-text-rgb) / .22);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink-text);
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+.sub-hero .page-link:hover { background: rgb(var(--site-surface-text-rgb) / .1); border-color: rgb(var(--site-surface-text-rgb) / .46); }
+
+/* 章节 --------------------------------------------------------------------- */
+.section {
+  max-width: var(--site-width);
+  margin-inline: auto;
+  padding: clamp(4rem, 8vw, 7rem) var(--site-padding);
+}
+.section + .section { border-top: 1px solid var(--site-line); }
+.section-title {
+  max-width: 22ch;
+  margin: 0 0 clamp(2rem, 4vw, 3.25rem);
+  font-size: var(--site-text-h2);
+}
+.section-summary { max-width: 42em; margin: -1.5rem 0 1.75rem; color: var(--site-muted); }
+/* 正文里的链接 */
+.page-link {
+  display: inline-block;
+  padding-block: .2rem;
+  color: var(--site-accent);
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+.page-link:hover { color: var(--site-accent-hover); text-decoration-thickness: 2px; }
+.section .page-links { margin-top: 1rem; }
+
+/* 研究方向 ----------------------------------------------------------------- */
+.topic-list { display: grid; }
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--site-line);
+}
+.topic:last-child { border-bottom: 1px solid var(--site-line); }
+.topic-title { margin: 0 0 .4rem; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; }
+.topic-en {
+  margin: 0 0 1.1rem;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  letter-spacing: .03em;
+  color: var(--site-accent);
+}
+.topic-desc { max-width: 40em; margin: 0 0 1.3rem; font-size: 1rem; line-height: 1.75; color: var(--site-muted); }
+.topic-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+.topic-tag {
+  padding: .3rem .8rem;
+  border: 1px solid var(--site-line-strong);
+  border-radius: var(--site-radius-pill);
+  font-size: .8125rem;
+  color: var(--site-muted);
+}
+.topic-image { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--site-radius-md); background: var(--site-paper); }
+.topic-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .24s var(--site-ease-out);
+}
+.topic:hover .topic-image img { transform: scale(1.03); }
+.topic-illustration img { object-fit: contain; padding: 1rem; }
+
+/* 课题 / 奖励 / 标准：纸色卡片 */
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.4vw, 2rem);
+  background: var(--site-paper);
+  border-radius: 12px;
+  transition: background-color .2s;
+}
+.project-card:hover { background: var(--site-accent-soft); }
+.project-card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  margin-bottom: .9rem;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: var(--site-muted);
+}
+.project-card h3 { margin: 0 0 .7rem; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.4; }
+.project-card p { margin: 0 0 .5rem; font-size: .9375rem; line-height: 1.7; color: var(--site-muted); }
+.project-card .pi,
+.project-card .page-links {
+  margin: auto 0 0;
+  padding-top: .9rem;
+  border-top: 1px solid var(--site-line);
+  font-size: .8125rem;
+  color: var(--site-muted);
+}
+
+/* 关于我们 ----------------------------------------------------------------- */
+.body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+.body-text p { max-width: 34em; margin: 0 0 1.4rem; font-size: 1.0625rem; line-height: 1.8; color: var(--site-muted); }
+.body-side { position: sticky; top: calc(var(--site-header-height) + 1.5rem); margin: 0; }
+.body-side img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--site-radius-md);
+}
+.body-side figcaption {
+  margin-top: .8rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--site-line);
+  font-size: .8125rem;
+  color: var(--site-muted);
+}
+.values-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.value-card { padding-top: 1.4rem; border-top: 1px solid var(--site-ink); }
+.value-card h3 { margin: 0 0 .75rem; font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 600; }
+.value-card p { margin: 0 0 .75rem; font-size: .9375rem; line-height: 1.7; color: var(--site-muted); }
+.timeline { position: relative; max-width: 46rem; padding-left: 2rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: .5rem;
+  bottom: .5rem;
+  width: 1px;
+  background: var(--site-line-strong);
+}
+.tl-item { position: relative; padding-bottom: 2.25rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: .45rem;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--site-accent);
+  border-radius: 50%;
+  background: var(--site-white);
+}
+.tl-year {
+  margin: 0 0 .25rem;
+  font-family: var(--site-font-mono);
+  font-size: 1.05rem;
+  letter-spacing: .02em;
+  color: var(--site-accent);
+}
+.tl-title { margin: 0 0 .3rem; font-size: 1.15rem; font-weight: 600; }
+.tl-desc { max-width: 46em; margin: 0; font-size: .9375rem; line-height: 1.7; color: var(--site-muted); }
+
+/* 关于我们 · 计算平台：左侧机房照片，右侧说明、通用配置与节点表 ------------------ */
+.compute-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+}
+.compute-photo { margin: 0; }
+.compute-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: var(--site-radius-md);
+  background: var(--site-paper);
+}
+.compute-photo figcaption {
+  margin-top: .8rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--site-line);
+  font-size: .8125rem;
+  color: var(--site-muted);
+}
+.compute-body p { max-width: 40em; margin: 0 0 1.1rem; font-size: 1.0625rem; line-height: 1.8; color: var(--site-muted); }
+.spec-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 1.75rem; margin: 1.75rem 0 2rem; }
+.spec-list div { padding-top: .9rem; border-top: 1px solid var(--site-ink); }
+.spec-list dt {
+  margin-bottom: .2rem;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  color: var(--site-muted);
+}
+.spec-list dd { margin: 0; font-size: 1.0625rem; font-weight: 500; color: var(--site-ink); }
+.spec-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.spec-table th, .spec-table td { padding: .85rem 1rem .85rem 0; border-bottom: 1px solid var(--site-line); text-align: left; vertical-align: top; }
+.spec-table thead th {
+  padding-top: 0;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--site-muted);
+}
+.spec-table tbody th { font-weight: 600; color: var(--site-ink); }
+.spec-table td { color: var(--site-body); }
+.spec-table th:last-child, .spec-table td:last-child { font-variant-numeric: tabular-nums; }
+
+/* 论文 --------------------------------------------------------------------- */
+.paper-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 1.5rem;
+  align-items: start;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem) 0;
+  border-top: 1px solid var(--site-line);
+}
+.paper-item:last-child { border-bottom: 1px solid var(--site-line); }
+.paper-item h3 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.paper-item .meta { margin: .15rem 0 0; font-size: .875rem; line-height: 1.6; color: var(--site-muted); }
+.paper-item .meta em { font-style: italic; color: var(--site-body); }
+.paper-item .body > p:not(.meta) {
+  max-width: 46em;
+  margin: .6rem 0 0;
+  font-size: .9375rem;
+  line-height: 1.7;
+  color: var(--site-muted);
+}
+.paper-item .links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+.paper-item .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: .3rem .9rem;
+  border: 1px solid var(--site-line-strong);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink);
+  font-size: .8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.paper-item .links a:hover { border-color: var(--site-accent); background: var(--site-accent-soft); color: var(--site-accent); }
+
+/* 项目 --------------------------------------------------------------------- */
+.proj-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--site-radius-md);
+  background: var(--site-paper);
+}
+.proj-feature + .proj-feature { margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+.proj-feature-image { background: var(--site-paper); }
+.proj-feature-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proj-feature-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+}
+.tag {
+  margin-bottom: .9rem;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--site-accent);
+}
+.proj-feature-info h3 { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.25; }
+.proj-feature-info p { margin: 0 0 1.25rem; font-size: 1rem; line-height: 1.75; color: var(--site-muted); }
+.proj-feature-details {
+  grid-column: 1 / -1;
+  padding: 1rem clamp(1.75rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--site-line);
+}
+.proj-feature-details summary { width: fit-content; color: var(--site-accent); font-weight: 500; cursor: pointer; }
+.proj-feature-details p { margin: .9rem 0 .5rem; color: var(--site-muted); }
+.proj-feature-details ul { max-width: 60em; margin: 0; padding-inline-start: 1.25em; color: var(--site-muted); }
+.proj-feature-details li + li { margin-top: .4rem; }
+.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.proj-card { display: block; background: var(--site-paper); border-radius: 12px; color: inherit; text-decoration: none; transition: background-color .2s; }
+.proj-card:hover { background: var(--site-accent-soft); }
+.proj-card-body { padding: clamp(1.5rem, 2.6vw, 2.25rem); }
+.proj-card .tag { margin-bottom: .7rem; }
+.proj-card h3 { margin: 0 0 .8rem; font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+.proj-card p { margin: 0 0 1rem; font-size: .9375rem; line-height: 1.7; color: var(--site-muted); }
+.proj-card .page-links { margin-top: 0; }
+
+/* 响应式 ------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .topic { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2.25rem 0; }
+  .topic-image { order: -1; }
+  .projects-grid, .proj-grid, .proj-feature { grid-template-columns: minmax(0, 1fr); }
+  .proj-feature-image { aspect-ratio: 4 / 3; }
+  .body-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .body-side { position: static; }
+  .values-list { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .paper-item { grid-template-columns: minmax(0, 1fr); }
+  .paper-item .links { justify-content: flex-start; }
+  .compute-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .compute-photo { max-width: 17rem; }
+  .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.25rem 0 1.5rem; }
+  .spec-table { font-size: .875rem; }
+  .spec-table th, .spec-table td { padding-right: .6rem; }
+}

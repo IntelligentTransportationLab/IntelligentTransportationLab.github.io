@@ -1,0 +1,417 @@
+/* ==========================================================================
+   空地协同交通管控与智能驾驶课题组 · 首页
+   主视觉 / 课题组简介 / 研究方向 / 近期动态 / 论文与工程实践 / 本页章节
+   ========================================================================== */
+
+.home-shell { max-width: var(--site-width); margin: 0 auto; padding-inline: var(--site-padding); }
+.home-section { padding-block: clamp(4rem, 8vw, 7.5rem); }
+.home-section h2 { margin: 0; font-size: var(--site-text-h2); }
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 2rem; }
+
+/* 主视觉 ------------------------------------------------------------------- */
+.home-hero {
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  min-height: min(max(100svh, 700px), 960px);
+}
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  align-items: center;
+  padding-block: calc(var(--site-header-height) + clamp(2rem, 5vw, 4rem)) clamp(3.5rem, 8vw, 6.5rem);
+}
+/* 左侧压暗保证标题可读，右侧留给空地协同示意 */
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(var(--site-edge-rgb) / .95) 0%, rgb(var(--site-edge-rgb) / .82) 28%, rgb(var(--site-edge-rgb) / .34) 56%, rgb(var(--site-edge-rgb) / 0) 78%),
+    linear-gradient(180deg, rgb(var(--site-surface-rgb) / .9) 0%, rgb(var(--site-surface-rgb) / 0) 22%, rgb(var(--site-edge-rgb) / 0) 82%, rgb(var(--site-edge-rgb) / .55) 100%);
+}
+.hero-scene {
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  pointer-events: none;
+}
+.home-hero-copy { max-width: 52rem; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--site-accent-dark);
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; flex: none; background: currentColor; }
+.home-title {
+  margin: 1.25rem 0 1.75rem;
+  font-size: var(--site-text-display);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: var(--site-ink-text);
+}
+.hero-lede {
+  max-width: 30em;
+  margin: 0;
+  font-size: var(--site-text-lede);
+  line-height: 1.7;
+  color: var(--site-ink-muted);
+  text-wrap: balance;
+}
+.hero-lede br { display: none; }
+@media (min-width: 370px) {
+  .hero-lede br { display: inline; }
+}
+/* 动效开关 */
+.hero-motion {
+  position: absolute;
+  z-index: 2;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 36px;
+  padding: .35rem .85rem .35rem .7rem;
+  color: var(--site-ink-muted);
+  background: rgb(var(--site-surface-rgb) / .55);
+  border: 1px solid var(--site-ink-line);
+  border-radius: var(--site-radius-pill);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.hero-motion:hover { color: var(--site-ink-text); border-color: rgb(var(--site-surface-text-rgb) / .34); }
+.hero-motion svg { width: 14px; height: 14px; }
+.hero-motion-play { display: none; }
+.hero-motion[aria-pressed="true"] .hero-motion-pause { display: none; }
+.hero-motion[aria-pressed="true"] .hero-motion-play { display: block; }
+.hero-motion[hidden] { display: none; }
+
+/* 课题组简介 --------------------------------------------------------------- */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.home-intro-text {
+  max-width: 27em;
+  margin: 0;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  line-height: 1.65;
+  letter-spacing: -.005em;
+  color: var(--site-ink);
+  text-wrap: pretty;
+}
+.home-links { list-style: none; margin: 0; padding: 0; }
+.home-links li + li { border-top: 1px solid var(--site-line); }
+.home-links .arrow-link { justify-content: space-between; width: 100%; padding: .95rem 0; font-size: 1rem; }
+.home-intro-photo {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  border-radius: var(--site-radius-md);
+  background: var(--site-paper);
+}
+.home-intro-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+.home-intro-photo figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: .4rem .85rem;
+  border-radius: var(--site-radius-pill);
+  background: rgb(var(--site-surface-rgb) / .66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--site-ink-text);
+  font-size: .8125rem;
+}
+[data-theme="day"] .home-intro-photo figcaption { background: rgb(var(--site-surface-rgb) / .9); }
+
+/* 研究方向：三栏无边框，序号由列表自动编号 ---------------------------------- */
+.home-research { background: var(--site-paper); border-block: 1px solid var(--site-line); }
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: direction;
+}
+.home-card { position: relative; display: flex; flex-direction: column; counter-increment: direction; }
+.home-card::before {
+  content: counter(direction, decimal-leading-zero);
+  margin-top: 1.4rem;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  letter-spacing: .12em;
+  color: var(--site-accent);
+}
+.home-card-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: var(--site-tint); }
+.home-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .24s var(--site-ease-out);
+}
+.home-card:hover .home-card-media img,
+.home-card:focus-within .home-card-media img { transform: scale(1.04); }
+.home-card h3 { margin: .5rem 0 .6rem; font-size: var(--site-text-h3); font-weight: 600; line-height: 1.35; }
+.home-card h3 a { color: inherit; text-decoration: none; }
+/* 标题链接铺满整卡，图片与文字都可以点 */
+.home-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.home-card h3 a:focus-visible::after { outline: 2px solid var(--site-focus); outline-offset: 6px; }
+.home-card-text { margin: 0 0 1.4rem; color: var(--site-muted); font-size: .9375rem; line-height: 1.75; }
+.home-person {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--site-line);
+  color: var(--site-ink);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+.home-person:hover { color: var(--site-accent); }
+.home-person img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+
+/* 近期动态：按日期排列的记录 ------------------------------------------------ */
+.home-log { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--site-line); }
+.home-log-item { position: relative; border-top: 1px solid var(--site-line); }
+.home-log-item > article {
+  display: grid;
+  grid-template-columns: 9.5rem 6.5rem minmax(0, 1fr) 2.5rem;
+  gap: .3rem 1.5rem;
+  align-items: start;
+  margin-inline: calc(var(--site-padding) * -1);
+  padding: clamp(1.25rem, 2.4vw, 2rem) var(--site-padding);
+  transition: background-color .2s;
+}
+.home-log-item:hover > article,
+.home-log-item:focus-within > article { background: var(--site-paper); }
+.home-log-meta { display: contents; }
+.home-log-date {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding-top: .28em;
+  font-family: var(--site-font-mono);
+  font-size: 1rem;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-ink);
+}
+.home-log-type { grid-column: 2; grid-row: 1; margin: 0; padding-top: .42em; color: var(--site-accent); font-size: .875rem; font-weight: 500; }
+.home-log-title { grid-column: 3; grid-row: 1; margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 500; line-height: 1.35; }
+.home-log-title a { color: inherit; text-decoration: none; }
+/* 标题链接铺满整行 */
+.home-log-title a::after { content: ""; position: absolute; inset: 0; }
+.home-log-title a:focus-visible::after { outline: 2px solid var(--site-focus); outline-offset: -4px; }
+.home-log-text { grid-column: 3; grid-row: 2; margin: .4rem 0 0; max-width: 46em; color: var(--site-muted); font-size: .9375rem; }
+.home-log-arrow {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+  width: 20px;
+  height: 20px;
+  color: var(--site-accent);
+  transition: translate .2s var(--site-ease);
+}
+.home-log-item:hover .home-log-arrow,
+.home-log-item:focus-within .home-log-arrow { translate: 4px -4px; }
+
+/* 论文与工程实践：深色面上的两幅图块 ---------------------------------------- */
+.home-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+.home-tile {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--site-ink-line);
+  border-radius: var(--site-radius-md);
+  color: var(--site-ink-text);
+  text-decoration: none;
+}
+.home-tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: saturate(.85);
+  transition: transform .3s var(--site-ease-out), filter .3s;
+}
+.home-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(var(--site-edge-rgb) / .08) 30%, rgb(var(--site-edge-rgb) / .62) 62%, rgb(var(--site-edge-rgb) / .94) 100%);
+}
+[data-theme="day"] .home-tile::after {
+  background: linear-gradient(180deg, rgb(var(--site-surface-rgb) / .08) 24%, rgb(var(--site-surface-rgb) / .92) 58%, var(--site-ink-bg) 100%);
+}
+.home-tile:hover img,
+.home-tile:focus-visible img { transform: scale(1.035); filter: saturate(1); }
+.home-tile-body {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: .45rem;
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+.home-tile-tag {
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--site-accent-dark);
+}
+.home-tile-title { font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.2; }
+.home-tile-text { max-width: 34em; color: #c9c6d6; font-size: .9375rem; }
+[data-theme="day"] .home-tile-text { color: var(--site-ink-muted); }
+.home-join {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--site-ink-line);
+}
+.home-join h2 { margin: 0; }
+.home-join p { max-width: 30em; margin: .9rem 0 0; }
+.home-join .home-actions { justify-content: flex-end; margin: 0; }
+
+/* 本页章节：左侧序号，随滚动标出当前章节 ------------------------------------ */
+.section-rail {
+  position: fixed;
+  z-index: 60;
+  left: clamp(10px, 1.4vw, 22px);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 4px;
+  mix-blend-mode: difference;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.section-rail.is-active { opacity: 1; visibility: visible; }
+.section-rail a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .35rem .2rem;
+  color: inherit;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  opacity: .45;
+  transition: opacity .2s;
+}
+.section-rail a:hover,
+.section-rail a:focus-visible,
+.section-rail a[aria-current="true"] { opacity: 1; }
+.rail-index { min-width: 2ch; }
+.rail-label {
+  max-width: 0;
+  overflow: hidden;
+  font-family: var(--site-font);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width .24s var(--site-ease), opacity .2s;
+}
+.section-rail a:hover .rail-label,
+.section-rail a:focus-visible .rail-label { max-width: 8em; opacity: 1; }
+
+/* 响应式 ------------------------------------------------------------------- */
+@media (max-width: 1279px) {
+  .section-rail { display: none; }
+}
+@media (max-width: 1000px) {
+  .home-intro { grid-template-columns: minmax(0, 1fr); }
+  .home-intro-photo { aspect-ratio: 16 / 7; }
+}
+@media (max-width: 820px) {
+  .home-hero { min-height: min(max(100svh, 700px), 900px); }
+  .home-hero-inner { align-items: start; }
+  .home-hero::after {
+    background:
+      linear-gradient(180deg, rgb(var(--site-edge-rgb) / .94) 0%, rgb(var(--site-edge-rgb) / .86) 42%, rgb(var(--site-edge-rgb) / .34) 68%, rgb(var(--site-edge-rgb) / .1) 100%),
+      linear-gradient(90deg, rgb(var(--site-edge-rgb) / .45) 0%, rgb(var(--site-edge-rgb) / 0) 70%);
+  }
+  .home-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .home-card { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); column-gap: 1.1rem; }
+  .home-card-media { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  .home-card::before { grid-column: 2; margin-top: .1rem; }
+  .home-card h3,
+  .home-card-text,
+  .home-person { grid-column: 2; }
+  .home-card h3 { margin-top: .35rem; }
+  .home-card h3 a::after { border-radius: var(--site-radius-md); }
+  .home-log-item > article {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "meta arrow" "title arrow" "text arrow";
+  }
+  .home-log-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .1rem .8rem;
+    grid-area: meta;
+  }
+  .home-log-date,
+  .home-log-type { grid-column: auto; grid-row: auto; padding: 0; }
+  .home-log-date { font-size: .9375rem; }
+  .home-log-title { grid-area: title; }
+  .home-log-text { grid-area: text; }
+  .home-log-arrow { grid-area: arrow; grid-column: auto; grid-row: auto; align-self: end; }
+  .home-tiles { grid-template-columns: minmax(0, 1fr); }
+  .home-tile { aspect-ratio: 4 / 3; }
+  .home-join { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .home-join .home-actions { justify-content: flex-start; }
+}

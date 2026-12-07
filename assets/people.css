@@ -1,0 +1,367 @@
+/* ==========================================================================
+   空地协同交通管控与智能驾驶课题组 · 组内成员
+   首屏 / 分类导航 / 教师 / 博士研究生 / 按级排列的硕士与往届学生
+   ========================================================================== */
+
+.directory-shell { width: min(100%, 1280px); margin-inline: auto; padding-inline: var(--site-padding); }
+
+/* 首屏：标题与实时统计的人数 ------------------------------------------------ */
+.directory-hero { overflow: hidden; }
+.directory-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  padding-block: calc(var(--site-header-height) + clamp(3rem, 7vw, 6.5rem)) clamp(3rem, 6vw, 5.5rem);
+}
+.directory-hero-main h1 {
+  margin: 0;
+  font-size: var(--site-text-h1);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  color: var(--site-ink-text);
+}
+.directory-summary {
+  max-width: 34em;
+  margin: 1.25rem 0 0;
+  font-size: var(--site-text-lede);
+  line-height: 1.7;
+  color: var(--site-ink-muted);
+}
+.directory-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--site-ink-line);
+  border-left: 1px solid var(--site-ink-line);
+}
+.directory-stats[hidden] { display: none; }
+.directory-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: .3rem;
+  padding: 1.15rem 1.3rem;
+  border-right: 1px solid var(--site-ink-line);
+  border-bottom: 1px solid var(--site-ink-line);
+}
+.directory-stats dt { font-size: .875rem; color: var(--site-ink-muted); }
+.directory-stats dd {
+  margin: 0;
+  font-family: var(--site-font-mono);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-ink-text);
+}
+
+/* 主体：左侧分类导航吸顶，右侧名单 ------------------------------------------ */
+.directory-body {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.directory-jump {
+  position: sticky;
+  top: calc(var(--site-header-height) + 1.75rem);
+  z-index: 20;
+  grid-column: 1;
+  grid-row: 1 / span 5;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+}
+.directory-jump a {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  padding: .6rem .75rem .6rem .9rem;
+  border-left: 2px solid var(--site-line);
+  margin-left: -2px;
+  color: var(--site-muted);
+  font-size: .9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.directory-jump a:hover { color: var(--site-ink); }
+.directory-jump a[aria-current="true"] {
+  border-left-color: var(--site-accent);
+  background: linear-gradient(90deg, var(--site-accent-soft), rgba(240, 234, 248, 0));
+  color: var(--site-ink);
+}
+.jump-index { font-family: var(--site-font-mono); font-size: .75rem; letter-spacing: .06em; color: var(--site-accent); }
+.jump-count {
+  margin-left: auto;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-muted);
+}
+
+.directory-section { grid-column: 2; padding-top: clamp(3rem, 6vw, 5rem); }
+.directory-section:last-child { padding-bottom: clamp(4rem, 8vw, 7rem); }
+.directory-section + .directory-section { border-top: 1px solid var(--site-line); }
+.directory-heading { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+.directory-heading h2 { margin: 0; font-size: var(--site-text-h2); }
+
+/* 聚光随指针移动，有档案的头像在悬停或获得焦点时恢复原亮度 ------------------ */
+.roster-photo, .faculty-photo {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  background: var(--site-paper);
+}
+.roster-photo::after, .faculty-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 65%);
+  transition: opacity .2s;
+}
+.roster-photo img, .faculty-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.94);
+  transition: filter .2s linear, transform .24s var(--site-ease-out);
+}
+@media (hover: none) {
+  .roster-photo img, .faculty-portrait { filter: none; }
+}
+
+/* 教师：三栏大图，整卡可点 -------------------------------------------------- */
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: faculty;
+}
+.faculty-card { position: relative; display: flex; flex-direction: column; counter-increment: faculty; }
+.faculty-card::before {
+  content: counter(faculty, decimal-leading-zero);
+  margin: 1.25rem 0 .35rem;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  letter-spacing: .12em;
+  color: var(--site-accent);
+}
+.faculty-photo { aspect-ratio: 4 / 5; border-radius: 12px; }
+.faculty-portrait { object-position: center 16%; }
+.faculty-card:hover .faculty-photo::after,
+.faculty-card:focus-within .faculty-photo::after { opacity: 1; }
+.faculty-card:hover .faculty-portrait,
+.faculty-card:focus-within .faculty-portrait { filter: none; transform: scale(1.03); }
+.faculty-heading h3 { margin: 0 0 .3rem; font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.25; }
+.faculty-position { margin: 0; color: var(--site-accent); font-size: .875rem; font-weight: 500; line-height: 1.5; }
+.faculty-bio { margin: .9rem 0 1.1rem; color: var(--site-muted); font-size: .9375rem; line-height: 1.75; }
+.faculty-profile {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  padding-top: .9rem;
+  border-top: 1px solid var(--site-line);
+  color: var(--site-ink);
+  font-size: .9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+/* 链接铺满整卡，头像与文字都可以点 */
+.faculty-profile::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.faculty-profile:focus-visible::after { outline: 2px solid var(--site-focus); outline-offset: 6px; }
+.faculty-profile span { display: inline-grid; place-items: center; }
+.faculty-profile svg { width: 15px; height: 15px; transition: translate .2s var(--site-ease); }
+.faculty-card:hover .faculty-profile,
+.faculty-card:focus-within .faculty-profile { color: var(--site-accent); }
+.faculty-card:hover .faculty-profile svg { translate: 2px -2px; }
+
+/* 博士研究生 --------------------------------------------------------------- */
+.doctoral-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doctoral-grid .roster-photo { aspect-ratio: 5 / 6; border-radius: 12px; }
+.doctoral-grid .roster-info { padding-top: .9rem; }
+.doctoral-grid .roster-name { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+
+/* 按级排列：大号年份 + 头像网格 --------------------------------------------- */
+.cohort + .cohort { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+.cohort-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+  padding-top: clamp(1.25rem, 2.4vw, 1.75rem);
+  border-top: 1px solid var(--site-line);
+}
+.cohort-heading h3 { margin: 0; font-weight: 400; }
+.cohort-year {
+  font-family: var(--site-font-mono);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-ink);
+}
+.cohort-label { margin-left: .6rem; font-size: .9375rem; font-weight: 500; color: var(--site-accent); }
+.cohort-count {
+  margin: 0;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-muted);
+}
+.cohort-count[hidden] { display: none; }
+.cohort-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.4vw, 2.25rem) clamp(.85rem, 1.2vw, 1.1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.roster-card {
+  display: block;
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.roster-photo { aspect-ratio: 1; border-radius: var(--site-radius-sm); }
+.roster-photo img { object-position: center 22%; }
+.roster-card[href]:hover .roster-photo::after,
+.roster-card[href]:focus-visible .roster-photo::after { opacity: 1; }
+.roster-card[href]:hover .roster-photo img,
+.roster-card[href]:focus-visible .roster-photo img { filter: none; transform: scale(1.05); }
+/* 有个人档案的头像右上角带箭头标记 */
+.roster-badge {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(12, 12, 21, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  transition: background-color .2s, transform .2s var(--site-ease);
+}
+.roster-badge svg { width: 13px; height: 13px; }
+[data-theme="day"] .roster-badge { background: var(--site-accent); }
+.roster-card[href]:hover .roster-badge { background: var(--site-accent); transform: translate(1px, -1px); }
+.roster-info { display: flex; flex-direction: column; padding-top: .7rem; }
+.roster-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--site-ink);
+  transition: color .2s;
+}
+.roster-card[href]:hover .roster-name,
+.roster-card[href]:focus-visible .roster-name { color: var(--site-accent); }
+.roster-major {
+  margin-top: .1rem;
+  color: var(--site-muted);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.roster-year {
+  order: 2;
+  margin: .2rem 0 .05rem;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  color: var(--site-accent);
+}
+.doctoral-grid .roster-major { order: 3; }
+.roster-card:focus-visible { outline-offset: 6px; }
+
+/* 响应式 ------------------------------------------------------------------- */
+@media (max-width: 1299px) {
+  .cohort-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 1000px) {
+  .cohort-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  /* 窄屏时分类导航变成吸顶的横向标签 */
+  html:has(.people-directory) { scroll-padding-top: calc(var(--site-header-compact) + 64px); }
+  .directory-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .directory-stats { max-width: 30rem; }
+  .directory-body { grid-template-columns: minmax(0, 1fr); }
+  .directory-jump {
+    grid-column: 1;
+    grid-row: 1;
+    top: var(--site-header-compact);
+    display: flex;
+    gap: .3rem;
+    margin-inline: calc(var(--site-padding) * -1);
+    padding: .55rem var(--site-padding);
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--site-line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .directory-jump::-webkit-scrollbar { display: none; }
+  .directory-jump a {
+    flex: none;
+    align-items: center;
+    min-height: 40px;
+    padding: .5rem .95rem .5rem .8rem;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius-pill);
+    margin: 0;
+    background: var(--site-white);
+  }
+  .directory-jump a[aria-current="true"] {
+    border-color: var(--site-accent);
+    background: var(--site-accent-soft);
+  }
+  .directory-section { grid-column: 1; padding-top: clamp(2.5rem, 6vw, 4rem); }
+  .faculty-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .faculty-card { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); column-gap: 1.25rem; }
+  .faculty-photo { grid-column: 1; grid-row: 1 / span 4; align-self: start; }
+  .faculty-card::before { grid-column: 2; margin: .1rem 0 .25rem; }
+  .faculty-heading, .faculty-bio, .faculty-profile { grid-column: 2; }
+  .faculty-profile { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .cohort-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .75rem; }
+  .doctoral-grid { gap: .75rem; }
+  .roster-badge { width: 24px; height: 24px; top: .4rem; right: .4rem; }
+  .roster-badge svg { width: 11px; height: 11px; }
+  .roster-name { font-size: .9375rem; }
+  .roster-major, .roster-year { font-size: .8125rem; }
+  .roster-info { padding-top: .55rem; }
+  .faculty-card { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
+}

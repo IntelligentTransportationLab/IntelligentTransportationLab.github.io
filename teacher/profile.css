@@ -1,0 +1,153 @@
+/* ==========================================================================
+   教师个人主页
+   ========================================================================== */
+
+.faculty-shell { max-width: 1150px; margin: 0 auto; padding-inline: var(--site-padding); }
+
+/* 首屏：返回链接、头像、姓名与联系入口 */
+.faculty-hero { overflow: hidden; border-bottom: 1px solid var(--site-ink-line); }
+.faculty-hero .faculty-shell { padding-block: calc(var(--site-header-height) + clamp(2rem, 5vw, 3.5rem)) clamp(2.5rem, 5vw, 4rem); }
+.faculty-hero > .faculty-shell > .site-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: .5rem;
+  color: var(--site-ink-muted);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+.faculty-hero > .faculty-shell > .site-text-link::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: .5rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8H3M7 4L3 8l4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8H3M7 4L3 8l4 4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.faculty-hero > .faculty-shell > .site-text-link:hover { color: var(--site-ink-text); }
+.faculty-head { display: flex; align-items: center; gap: clamp(1.5rem, 4.5vw, 4rem); }
+.faculty-head > * { animation: rise .8s var(--site-ease-out) both; }
+.faculty-head > :nth-child(2) { animation-delay: .12s; }
+.faculty-portrait {
+  display: block;
+  width: clamp(7.5rem, 17vw, 11.5rem);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  flex: none;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: var(--site-radius-md);
+  background: var(--site-ink-raised);
+}
+.faculty-head h1 { margin: 0; font-size: var(--site-text-h1); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.faculty-head .latin-name {
+  margin: .6rem 0 0;
+  font-family: var(--site-font-mono);
+  font-size: .9375rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--site-accent-dark);
+}
+.faculty-head .role { margin: .75rem 0 0; font-size: 1.0625rem; color: var(--site-ink-text); }
+.faculty-actions { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-top: 1.4rem; }
+.faculty-actions .site-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: .35rem .95rem;
+  border: 1px solid rgb(var(--site-surface-text-rgb) / .22);
+  border-radius: var(--site-radius-pill);
+  color: var(--site-ink-text);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+.faculty-actions .site-text-link:hover { background: rgb(var(--site-surface-text-rgb) / .1); border-color: rgb(var(--site-surface-text-rgb) / .46); }
+
+/* 正文：吸顶的本页目录 + 各栏目 */
+.faculty-content { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.faculty-toc {
+  position: sticky;
+  top: var(--site-header-compact);
+  z-index: 20;
+  display: flex;
+  gap: .4rem;
+  margin-inline: calc(var(--site-padding) * -1);
+  padding: .75rem var(--site-padding);
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--site-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.faculty-toc::-webkit-scrollbar { display: none; }
+.faculty-toc .site-text-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 36px;
+  padding: .35rem .9rem;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius-pill);
+  background: var(--site-white);
+  color: var(--site-ink);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.faculty-toc .site-text-link:hover { border-color: var(--site-accent); background: var(--site-accent-soft); color: var(--site-accent); }
+
+.faculty-section {
+  padding-block: 2rem;
+  border-top: 1px solid var(--site-line);
+  scroll-margin-top: calc(var(--site-header-compact) + 64px);
+}
+.faculty-toc + .faculty-section { border-top: 0; }
+.faculty-section h2 { margin: 0 0 1rem; font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 600; }
+.faculty-section p, .faculty-section ul { max-width: 46em; margin: 0 0 .85rem; }
+.faculty-section p:last-child, .faculty-section ul:last-child { margin-bottom: 0; }
+.faculty-section ul { padding-left: 1.25rem; }
+.faculty-section li + li { margin-top: .6rem; }
+.faculty-section li a { overflow-wrap: anywhere; }
+.faculty-meta {
+  display: block;
+  margin-top: .12rem;
+  font-family: var(--site-font-mono);
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--site-muted);
+}
+
+/* 教师主页索引 */
+.faculty-list-page { padding-block: calc(var(--site-header-height) + 2.5rem) clamp(3rem, 7vw, 5rem); }
+.faculty-list-page h1 { margin: 0 0 1.5rem; font-size: var(--site-text-h1); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.faculty-list-page ul { max-width: 30rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.faculty-list-page li + li { border-top: 1px solid var(--site-line); }
+.faculty-list-page li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--site-line);
+  color: var(--site-ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+.faculty-list-page li:last-child a { border-bottom: 0; }
+.faculty-list-page li a::after { content: "→"; color: var(--site-accent); transition: translate .2s var(--site-ease); }
+.faculty-list-page li a:hover { color: var(--site-accent); }
+.faculty-list-page li a:hover::after { translate: 3px 0; }
+
+@media (max-width: 520px) {
+  .faculty-head { align-items: start; gap: 1.1rem; }
+  .faculty-head h1 { font-size: clamp(2rem, 10vw, 2.75rem); }
+}
