@@ -264,6 +264,77 @@
 .spec-table td { color: var(--site-body); }
 .spec-table th:last-child, .spec-table td:last-child { font-variant-numeric: tabular-nums; }
 
+/* 关于我们 · 实验设备：卡片网格，上方为图片位，下方是类别、名称、用途与关键参数 ---------- */
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.75rem) 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.device-card { display: flex; flex-direction: column; min-width: 0; }
+.device-media {
+  aspect-ratio: 4 / 3;
+  margin: 0 0 1.1rem;
+  overflow: hidden;
+  border-radius: var(--site-radius-md);
+  background: var(--site-paper);
+}
+.device-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 图片位：还没放入 <img> 时显示虚线占位框和提示，放入后自动换成图片 */
+.device-media:not(:has(img)) {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--site-line-strong);
+}
+.device-media:not(:has(img))::before {
+  content: "图片位";
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .14em;
+  color: var(--site-muted);
+}
+.device-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem 1rem;
+  margin: 0 0 .35rem;
+}
+.device-tag {
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--site-accent);
+}
+.device-count {
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  color: var(--site-muted);
+  font-variant-numeric: tabular-nums;
+}
+.device-title { margin: 0 0 .5rem; font-size: clamp(1.125rem, 1.4vw, 1.3rem); font-weight: 600; line-height: 1.35; }
+.device-desc { margin: 0 0 1.1rem; font-size: .9375rem; line-height: 1.7; color: var(--site-muted); }
+/* 关键参数贴底，同一行卡片的参数表上下对齐 */
+.device-specs { margin: auto 0 0; }
+.device-specs div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--site-line); }
+.device-specs dt {
+  flex: none;
+  padding-top: .2em;
+  font-family: var(--site-font-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  color: var(--site-muted);
+}
+.device-specs dd { min-width: 0; margin: 0; font-size: .875rem; text-align: right; color: var(--site-body); }
+@media (min-width: 1200px) {
+  .device-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 /* 论文 --------------------------------------------------------------------- */
 .paper-item {
   display: grid;
@@ -368,4 +439,7 @@
   .spec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.25rem 0 1.5rem; }
   .spec-table { font-size: .875rem; }
   .spec-table th, .spec-table td { padding-right: .6rem; }
+}
+@media (max-width: 600px) {
+  .device-grid { grid-template-columns: minmax(0, 1fr); }
 }
